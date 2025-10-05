@@ -1,0 +1,554 @@
+/* styles.css - Updated for Glassmorphism Header and Professional/Cute Look */
+/* --- Google Fonts & CSS Variables for easy color changes --- */
+:root {
+    /* Cute Pastel Palette */
+    --primary-color: #663399; /* Deep Purple/Plum - Main Accent */
+    --secondary-color: #FFF0F5; /* Lavender Blush - Soft Background */
+    --accent-color: #FF69B4; /* Hot Pink - Main CTA/Highlight */
+    --soft-text-color: #4B0082; /* Indigo - For headings/strong text */
+    --text-color: #333;
+    --light-text-color: #555;
+
+    /* Pastels for Gradients/Cards */
+    --pastel-pink: #FFD1DC;
+    --pastel-blue: #ADD8E6;
+    --pastel-yellow: #FFFACD;
+    --card-shadow: rgba(102, 51, 153, 0.15); /* Purple shadow */
+}
+
+/* --- Basic Setup --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+/* --- ADDED FOR SMOOTH SCROLLING --- */
+html {
+    scroll-behavior: smooth;
+}
+/* ---------------------------------- */
+
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--secondary-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+h1, h2, h3, .logo {
+    font-family: 'Pacifico', cursive; /* Playful script font for titles */
+    color: var(--soft-text-color);
+}
+
+/* --- Header & Navigation (GLASSMORHISM EFFECT) --- */
+header {
+    /* Glassmorphism Base */
+    background: rgba(255, 255, 255, 0.7); /* Semi-transparent white */
+    backdrop-filter: blur(8px); /* The magic blur effect */
+    -webkit-backdrop-filter: blur(8px); /* For Safari support */
+    
+    padding: 1rem 5%;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 100;
+    /* Soft, rounded bottom and subtle shadow */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center; /* Ensures logo and menu are vertically aligned */
+    max-width: 1200px;
+    margin: 0 auto; /* Center the navigation content */
+}
+
+.logo {
+    font-size: 1.6rem; /* Smaller logo */
+    font-weight: bold;
+    color: var(--accent-color);
+    transition: transform 0.3s ease;
+}
+
+.logo:hover {
+    transform: scale(1.05);
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem; /* Reduced gap for sleek look */
+    align-items: center; /* Ensures links are center-aligned */
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--primary-color); /* Use primary for links */
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    transition: all 0.3s;
+    padding: 8px 12px;
+    border-radius: 15px; /* Rounded pill shape for links */
+}
+nav a:hover {
+    color: white;
+    background-color: var(--accent-color);
+    box-shadow: 0 2px 10px rgba(255, 105, 180, 0.4);
+}
+
+/* --- General Section Styling --- */
+section {
+    padding: 100px 5%;
+    text-align: center;
+}
+
+h2 {
+    font-size: 3rem;
+    margin-bottom: 2rem;
+    color: var(--primary-color);
+    text-shadow: 1px 1px 3px rgba(255, 105, 180, 0.3); /* Soft pink glow */
+}
+
+/* --- HERO SECTION - PROFESSIONAL & CUTE LOOK --- */
+#home {
+    min-height: 100vh;
+    padding-top: 150px; 
+    background: 
+        /* 1. Dark overlay for text readability */
+        linear-gradient(rgba(102, 51, 153, 0.5), rgba(255, 105, 180, 0.4)), 
+        /* 2. Placeholder Background Image */
+        url('background.jpg'); 
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.hero-content {
+    /* Slightly reduce the max width to make the overall content narrower */
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-text-container {
+    background: rgba(255, 255, 255, 0.9); 
+    /* REDUCED PADDING for smaller card */
+    padding: 2.5rem; 
+    border-radius: 20px;
+    box-shadow: 0 10px 40px var(--card-shadow);
+    animation: fadeInSlideUp 1s ease-out forwards;
+}
+
+/* Keyframes for text container entrance */
+@keyframes fadeInSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-text h1 {
+    /* REDUCED FONT SIZE for smaller card */
+    font-size: 4.5rem; 
+    color: var(--primary-color);
+    margin-bottom: 0.8rem;
+    line-height: 1.1;
+    text-shadow: 3px 3px 0px rgba(255, 105, 180, 0.1); 
+}
+
+.tagline {
+    /* REDUCED FONT SIZE for smaller card */
+    font-size: 1.4rem;
+    color: var(--accent-color);
+    margin-bottom: 0.8rem;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+}
+
+.hero-text p {
+    /* REDUCED FONT SIZE for smaller card */
+    font-size: 1.1rem;
+    margin-bottom: 1.5rem;
+    color: var(--text-color);
+}
+
+/* SLEEK AND CUTE BUTTON STYLES (Applies to all major buttons) */
+.sleek-button {
+    border: none;
+    border-radius: 50px; 
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 5px 15px var(--card-shadow);
+}
+
+.cta-button {
+    background: var(--accent-color);
+    color: #fff;
+    /* REDUCED PADDING for smaller button */
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    display: inline-block;
+    text-decoration: none; 
+    animation: fadeInSlideUp 1s ease-out 0.3s forwards;
+    opacity: 0; 
+}
+
+.cta-button:hover {
+    background: var(--primary-color);
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(102, 51, 153, 0.3);
+}
+
+.large-button {
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    background: var(--accent-color);
+    color: white;
+}
+.large-button:hover {
+    background: var(--primary-color);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 51, 153, 0.2);
+}
+
+/* Floating decorative elements (No change) */
+.floating-elements {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+}
+
+.floating-cake, .floating-heart, .floating-star {
+    position: absolute;
+    font-size: 2.5rem; 
+    opacity: 0.8;
+    animation: float 8s ease-in-out infinite;
+}
+
+.floating-cake {
+    top: 15%;
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.floating-heart {
+    top: 65%;
+    right: 10%;
+    animation-delay: 2.5s;
+}
+
+.floating-star {
+    bottom: 10%;
+    left: 25%;
+    animation-delay: 5s;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-25px) rotate(15deg);
+    }
+}
+
+/* --- Menu Section - CUTENESS ENHANCED --- */
+#menu {
+    background-color: var(--pastel-yellow);
+}
+
+.menu-container {
+    /* Keeping this minimum width */
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.cake-card {
+    background: linear-gradient(145deg, #fff 90%, var(--pastel-pink)); 
+    border-radius: 20px; 
+    box-shadow: 0 10px 40px rgba(255, 105, 180, 0.3); 
+    overflow: hidden;
+    transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94); 
+    display: flex;
+    flex-direction: column;
+    border: 3px solid var(--accent-color); 
+    padding-bottom: 1px; 
+}
+
+.cake-card:hover {
+    transform: scale(1.05) rotate(-1deg); 
+    box-shadow: 10px 10px 50px rgba(102, 51, 153, 0.4);
+    background: var(--pastel-yellow);
+}
+
+.cake-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-bottom: 3px solid var(--accent-color);
+}
+
+.cake-card h3 {
+    margin-top: 0.8rem; /* SLIGHTLY REDUCED MARGIN */
+    font-size: 1.6rem; /* SLIGHTLY REDUCED FONT SIZE */
+    color: var(--soft-text-color);
+}
+
+.cake-card p {
+    padding: 0 1rem; /* SLIGHTLY REDUCED PADDING */
+    font-size: 0.95rem; /* SLIGHTLY REDUCED FONT SIZE */
+    flex-grow: 1; 
+    color: var(--light-text-color);
+}
+
+.cake-card .price {
+    display: block;
+    font-family: 'Pacifico', cursive; 
+    font-weight: 700;
+    font-size: 1.4rem; /* SLIGHTLY REDUCED FONT SIZE */
+    color: var(--accent-color);
+    margin: 0.8rem 0 0.5rem 0; /* SLIGHTLY REDUCED MARGIN */
+}
+
+.cake-card .order-cake-btn {
+    background-color: var(--primary-color);
+    color: #fff;
+    padding: 10px 20px; /* SLIGHTLY REDUCED PADDING */
+    margin: 0.5rem 1rem 1rem 1rem; /* SLIGHTLY REDUCED BOTTOM MARGIN */
+}
+
+.cake-card .order-cake-btn:hover {
+    background-color: var(--accent-color);
+    transform: translateY(-2px);
+}
+
+/* --- About Section (No change to content) --- */
+#about {
+    background: var(--pastel-blue);
+    padding: 80px 5%;
+}
+#about p {
+    max-width: 800px;
+    margin: 0 auto;
+    font-size: 1.1rem;
+    color: var(--soft-text-color);
+}
+
+/* --- Order Form Section (No change to content) --- */
+#order-form {
+    background: var(--secondary-color);
+}
+
+#order-form form {
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    background: #fff;
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px var(--card-shadow);
+}
+
+#order-form label {
+    font-weight: 600;
+    color: var(--soft-text-color);
+    margin-top: 0.5rem;
+}
+
+#order-form input:not([type="file"]), 
+#order-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--pastel-pink);
+    border-radius: 10px; 
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+
+#order-form input:focus:not([type="file"]), 
+#order-form textarea:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 5px rgba(255, 105, 180, 0.5);
+}
+
+/* --- CUSTOM FILE INPUT STYLING (No change to content) --- */
+.file-upload-wrapper {
+    position: relative;
+    overflow: hidden; 
+    display: block; 
+}
+
+.custom-file-input {
+    position: absolute;
+    top: 0;
+    right: 0;
+    margin: 0;
+    padding: 0;
+    font-size: 20px;
+    cursor: pointer;
+    opacity: 0; 
+    filter: alpha(opacity=0);
+    height: 100%;
+    width: 100%;
+}
+
+.file-upload-display {
+    display: block;
+    padding: 12px 20px;
+    border-radius: 10px; 
+    background-color: var(--pastel-blue);
+    color: var(--primary-color);
+    border: 2px dashed var(--accent-color); 
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 600;
+}
+
+.file-upload-display:hover {
+    background-color: var(--pastel-pink);
+    border-color: var(--primary-color);
+    box-shadow: 0 4px 10px rgba(255, 105, 180, 0.4);
+}
+
+/* --- Footer (No change to content) --- */
+footer {
+    background: var(--primary-color);
+    color: #fff;
+    text-align: center;
+    padding: 1.5rem 5%;
+}
+
+/* --- Success Modal (No change to content) --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.4);
+    display: none; 
+    justify-content: center;
+    align-items: center;
+    z-index: 200;
+}
+
+.modal-content {
+    background: var(--pastel-yellow);
+    padding: 3rem;
+    border-radius: 15px;
+    text-align: center;
+    max-width: 500px;
+    margin: 1rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.modal-content h3 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: var(--accent-color);
+}
+
+.modal-content button {
+    background: var(--primary-color);
+    color: #fff;
+    padding: 12px 30px;
+    margin-top: 1rem;
+}
+
+/* --- Responsive Design for Mobile (Adjusted for smaller elements) --- */
+@media (max-width: 768px) {
+    
+    header {
+        padding: 0.8rem 2%;
+        border-bottom-left-radius: 15px;
+        border-bottom-right-radius: 15px;
+    }
+
+    nav {
+        flex-direction: column; 
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .logo {
+        font-size: 1.4rem; 
+    }
+
+    nav ul {
+        display: flex; 
+        flex-wrap: nowrap; 
+        gap: 0.5rem; 
+        width: 100%;
+        justify-content: center; 
+    }
+
+    nav a {
+        font-size: 0.8rem; 
+        padding: 5px 8px;
+    }
+
+    #home {
+        padding-top: 120px; 
+    }
+    
+    .hero-text-container {
+        /* REDUCED PADDING for mobile */
+        padding: 1.5rem; 
+    }
+
+    .hero-text h1 {
+        /* REDUCED FONT SIZE for mobile */
+        font-size: 2.5rem;
+    }
+    
+    .tagline {
+        /* REDUCED FONT SIZE for mobile */
+        font-size: 1.1rem;
+    }
+    
+    .hero-text p {
+        /* REDUCED FONT SIZE for mobile */
+        font-size: 0.95rem;
+    }
+    
+    .cta-button {
+        padding: 10px 20px;
+        font-size: 1rem;
+    }
+    
+    h2 {
+        font-size: 2.5rem;
+    }
+}

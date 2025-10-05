@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayaan's Cute Baked Delights</title>
+    <!-- Link to your CSS file -->
+    <link rel="stylesheet" href="styles.css">
+    <!-- Google Fonts for a playful, yet cute and readable look -->
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Header and Navigation Bar -->
+    <header>
+        <nav>
+            <div class="logo">The Sugar Fairy 🧚‍♀️</div>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#order-form">Order Now</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- HOME SECTION - CUTE BACKGROUND IMAGE -->
+        <section id="home">
+            <!-- The background image is now set in styles.css -->
+            <div class="hero-content">
+                <div class="hero-text-container">
+                    <div class="hero-text">
+                        <h1>Sweet Dreams, Baked to Perfection!</h1>
+                        <p class="tagline">✨ Handcrafted with love in my Jodhpur kitchen ✨</p>
+                        <p>Custom cakes for every celebration that taste as magical as they look!</p>
+                        <a href="#order-form" class="cta-button">Design Your Dream Cake 🍰</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Cute floating elements remain -->
+            <div class="floating-elements">
+                <div class="floating-cake">🧁</div>
+                <div class="floating-heart">💖</div>
+                <div class="floating-star">🌟</div>
+            </div>
+        </section>
+
+        <!-- Menu Section -->
+        <section id="menu">
+            <h2>Our Signature Sweetness</h2>
+            <div class="menu-container">
+                <!-- Cake Card 1 -->
+                <div class="cake-card">
+                    <img src="chocolate cake.jpg" alt="Classic Chocolate Cake">
+                    <h3>Chocolate Cloud Truffle</h3>
+                    <p>A rich and moist chocolate sponge layered with silky smooth chocolate ganache. Pure bliss!</p>
+                    <span class="price">Starting at ₹800</span>
+                    <button class="order-cake-btn sleek-button" data-cake-name="Chocolate Cloud Truffle">Order This</button>
+                </div>
+                <!-- Cake Card 2 -->
+                <div class="cake-card">
+                    <img src="velvet cake.jpg" alt="Red Velvet Cake">
+                    <h3>Velvet Rose Delight</h3>
+                    <p>A stunning crimson cake with a hint of cocoa and a luscious cream cheese frosting. Elegant and delicious.</p>
+                    <span class="price">Starting at ₹950</span>
+                    <button class="order-cake-btn sleek-button" data-cake-name="Velvet Rose Delight">Order This</button>
+                </div>
+                <!-- Cake Card 3 -->
+                <div class="cake-card">
+                    <img src="pineapple.jpg" alt="Pineapple Cake">
+                    <h3>Tropical Pineapple Dream</h3>
+                    <p>Light vanilla sponge with fresh pineapple chunks and airy whipped cream frosting. A taste of sunshine!</p>
+                    <span class="price">Starting at ₹750</span>
+                    <button class="order-cake-btn sleek-button" data-cake-name="Tropical Pineapple Dream">Order This</button>
+                </div>
+                 <!-- Cake Card 4 for Custom Orders -->
+                 <div class="cake-card custom-order-card">
+                    <img src="custom.jpg" alt="Custom Themed Cake">
+                    <h3>Create Your Magic!</h3>
+                    <p>Have a theme in mind? Let's create a personalized, magical cake for your special occasion!</p>
+                    <span class="price">Contact for pricing</span>
+                    <!-- No order button here, as it's custom -->
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about">
+            <h2>My Sweet Story</h2>
+            <p>Hello! I'm [Your Name], the baker behind the magic. My journey started in my own kitchen in Jodhpur, driven by a simple joy: creating beautiful cakes that bring smiles. I believe that every celebration deserves a special cake, made with the finest ingredients and a heartfelt personal touch. I can't wait to bake for you!</p>
+        </section>
+
+        <!-- Order Form Section -->
+        <section id="order-form">
+            <h2>Let's Bake Your Dream!</h2>
+            <p>Fill out the details below. I will contact you via WhatsApp to confirm the final design and payment.</p>
+            <!-- IMPORTANT: Replace the action URL with your own from Formspree.io -->
+            <form id="custom-order-form" action="YOUR_UNIQUE_FORMSPREE_URL" method="POST" enctype="multipart/form-data">
+                <label for="name">Your Name:</label>
+                <input type="text" id="name" name="customer_name" required>
+
+                <label for="mobile">Mobile Number (for WhatsApp):</label>
+                <input type="tel" id="mobile" name="mobile_number" required>
+
+                <label for="address">Delivery Address:</label>
+                <textarea id="address" name="delivery_address" rows="4" required></textarea>
+
+                <label for="delivery-date">Preferred Delivery Date:</label>
+                <input type="date" id="delivery-date" name="delivery_date" required>
+
+                <label for="cake-details">Cake Details (Flavor, Size, Message):</label>
+                <textarea id="cake-details" name="cake_details" rows="4" placeholder="e.g., 1kg Red Velvet, 'Happy Birthday, Mom'"></textarea>
+
+                <label for="cake-photo">Upload Reference Photo (optional for custom designs):</label>
+                
+                <!-- WRAPPER ADDED HERE FOR STYLING -->
+                <div class="file-upload-wrapper">
+                    <input type="file" id="cake-photo" name="cake_reference_photo" accept="image/*" class="custom-file-input">
+                    <!-- This span will be the visible, styled button -->
+                    <span class="file-upload-display" id="file-upload-display">Choose Image (Optional) 🖼️</span>
+                </div>
+                
+                <small>Max file size: 5MB. Accepted formats: JPG, PNG.</small>
+                
+                <button type="submit" class="sleek-button large-button">Send Sweet Request 💌</button>
+            </form>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Ayaan Ali's Home Baked Cakes. Crafted with a sprinkle of magic. ✨</p>
+    </footer>
+
+    <!-- Success Message Modal (Pop-up) -->
+    <div id="success-message" class="modal-overlay">
+        <div class="modal-content">
+            <h3>Order Received!</h3>
+            <p>Thank you for your sweet request! I will contact you on WhatsApp shortly to confirm all the details.</p>
+            <button id="close-modal" class="sleek-button">Hooray! 🎉</button>
+        </div>
+    </div>
+
+    <!-- Link to your JavaScript file -->
+    <script src="script.js"></script>
+</body>
+</html>
+
